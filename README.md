@@ -1,8 +1,8 @@
-## Real-Time Sensor Data Pipeline
+# Real-Time Sensor Data Pipeline
 
 ## 1. Overview
 This project implements a folder-ingestion sensor data pipeline that continuously detects new CSV files, validates and standardizes incoming readings, computes per-source sensor statistics, and stores both raw and aggregated outputs in MySQL.
-# Core behavior:
+## Core behavior:
 - Polls the data/ directory every 5 seconds for new .csv files
 - Validates required fields, timestamps, numeric values, and sensor ranges
 - Standardizes the dataset to a consistent internal format
@@ -28,21 +28,21 @@ sensor-pipeline/
 
 ## 3. Input Data Contract (Assumptions)
 The pipeline expects CSV files with:
-# Required columns
+## Required columns
     - timestamp — parseable datetime (invalid values are rejected)
     - machine_id — identifier for the data source (stored as source in DB)
-# Supported sensor columns (at least one must exist)
+## Supported sensor columns (at least one must exist)
     - temperature
     - vibration_level
     - power_consumption
     - pressure
-# Validation rules
+## Validation rules
     - Required columns must exist and contain non-null values
     - timestamp must be parseable as datetime
     - Sensor readings must be numeric (non-numeric values are rejected)
     - Sensor readings must fall within configured ranges (see RANGES in pipeline.py)
     - If all rows become invalid after validation, the file is quarantined
-# Standardization performed
+## Standardization performed
     - timestamp → reading_timestamp (datetime)
     - Sensor readings → numeric types
     - temperature may be auto-converted F → C using a heuristic (enabled by default)
@@ -108,7 +108,7 @@ Database credentials are read from environment variables (recommended):
     - DB_PASSWORD (default: ########)
     - DB_NAME (default: sensor_db)
 
-# Example (PowerShell):
+## Example (PowerShell):
 
     $env:DB_HOST="localhost"
     $env:DB_USER="root"
@@ -127,7 +127,7 @@ Database credentials are read from environment variables (recommended):
     - Drop it into data/
     - Confirm the file moves to processed/
 
-# 9.2 Verify data in MySQL
+## 9.2 Verify data in MySQL
 
 SELECT COUNT(*) AS raw_rows FROM raw_sensor_readings;
 SELECT COUNT(*) AS agg_rows FROM aggregated_metrics;
@@ -137,14 +137,14 @@ FROM aggregated_metrics
 ORDER BY id DESC
 LIMIT 20;
 
-# 9.3 Negative test (quarantine)
-Create a CSV missing timestamp or machine_id and drop it into data/.
-# Expected behavior:
+## 9.3 Negative test (quarantine)
+Create a CSV with a missing timestamp or machine_id and drop it into data/.
+## Expected behavior:
     - file moved to quarantine/
     - a report written to logs/quarantine_<filename>.log
 
 ## 10. Architecture Notes
-# Data flow
+## Data flow
 - Ingestion: poll data/ → claim files by renaming to *.processing
 - Validation & transformation: enforce schema/types/ranges; standardize values
 - Storage:
@@ -154,13 +154,13 @@ Create a CSV missing timestamp or machine_id and drop it into data/.
     - success → move to processed/
     - invalid → move to quarantine/ + write report
     - DB failure → retry; if still failing, file is kept in data/ for retry
-# Aggregation granularity
+## Aggregation granularity
 - Aggregates are computed per:
     (file_name, source(machine_id), sensor_type)
 - This produces one aggregate row per sensor per source per file.
 
 ## 11. Mapping to Task Requirements (3–7)
-# 3. Data Validation & Transformation
+## 3. Data Validation & Transformation
 - Required column checks
 - Timestamp parsing
 - Numeric coercion for sensor columns
@@ -168,15 +168,15 @@ Create a CSV missing timestamp or machine_id and drop it into data/.
 - Standardization (timestamp conversion + optional unit conversion)
 - Invalid file quarantine with detailed report
 
-# 4. Data Analysis
+## 4. Data Analysis
 - min / max / average / standard deviation / count
 - time window per group: data_start_ts and data_end_ts
 
-# 5. Database Storage
+## 5. Database Storage
 - raw + aggregate tables
 - query-oriented indexing for time-series access and aggregations
 
-# 6. Scalability Considerations
+## 6. Scalability Considerations
 To scale to millions of files/day:
 - Replace polling with event-driven ingestion (S3/GCS events)
 - Use a queue/stream buffer (Kafka / PubSub / SQS) for backpressure
@@ -186,7 +186,7 @@ To scale to millions of files/day:
 - Add idempotency (dedupe keys + processed-file tracking table)
 - Add monitoring/alerting + dead-letter queue for permanently bad inputs
 
-# 7. Automation & Fault Tolerance
+## 7. Automation & Fault Tolerance
 - continuously running service
 - does not crash on single-file failure
 - DB retries with exponential backoff
