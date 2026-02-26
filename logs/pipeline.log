@@ -1,0 +1,91 @@
+2026-02-24 18:26:02,143 - sensor_data_part_1.csv: Dropped 21 rows due to missing sensor readings
+2026-02-24 18:26:02,192 - Error sensor_data_part_1.csv: time data "2025-03-10 08:00:00" doesn't match format "%d-%m-%Y %H:%M". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-02-24 18:26:02,265 - sensor_data_part_2.csv: Dropped 31 rows due to missing sensor readings
+2026-02-24 18:26:02,268 - Error sensor_data_part_2.csv: time data "2025-03-10 16:12:00" doesn't match format "%d-%m-%Y %H:%M". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-02-24 18:26:02,309 - sensor_data_part_3.csv: Dropped 41 rows due to missing sensor readings
+2026-02-24 18:26:02,313 - Error sensor_data_part_3.csv: time data "2025-03-11 00:26:00" doesn't match format "%d-%m-%Y %H:%M". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-02-24 18:26:02,351 - sensor_data_part_4.csv: Dropped 34 rows due to missing sensor readings
+2026-02-24 18:26:02,356 - Error sensor_data_part_4.csv: time data "2025-03-11 08:36:00" doesn't match format "%d-%m-%Y %H:%M". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-02-24 18:26:02,443 - sensor_data_part_5.csv: Dropped 30 rows due to missing sensor readings
+2026-02-24 18:26:02,446 - Error sensor_data_part_5.csv: time data "2025-03-11 16:48:00" doesn't match format "%d-%m-%Y %H:%M". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-02-24 18:46:43,047 - package: mysql.connector.plugins
+2026-02-24 18:46:43,049 - plugin_name: caching_sha2_password
+2026-02-24 18:46:43,049 - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-02-24 20:17:14,084 - package: mysql.connector.plugins
+2026-02-24 20:17:14,084 - plugin_name: caching_sha2_password
+2026-02-24 20:17:14,084 - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-02-24 20:18:03,690 - sensor_data_part_1.csv \u2192 FileExistsError: [WinError 183] Cannot create a file when that file already exists: '../data\\sensor_data_part_1.csv' -> '../processed\\sensor_data_part_1.csv'
+2026-02-24 20:28:49,963 - package: mysql.connector.plugins
+2026-02-24 20:28:49,963 - plugin_name: caching_sha2_password
+2026-02-24 20:28:49,963 - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-02-24 20:28:49,978 - sensor_data_part_1.csv \u2192 ProgrammingError: 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+2026-02-24 20:31:02,469 - package: mysql.connector.plugins
+2026-02-24 20:31:02,469 - plugin_name: caching_sha2_password
+2026-02-24 20:31:02,469 - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-02-24 20:37:49,974 - package: mysql.connector.plugins
+2026-02-24 20:37:49,974 - plugin_name: caching_sha2_password
+2026-02-24 20:37:49,974 - AUTHENTICATION_PLUGIN_CLASS: MySQLCachingSHA2PasswordAuthPlugin
+2026-02-25 01:42:19 | INFO | Pipeline started. Watching data/ for new CSV files.
+2026-02-25 01:47:56 | INFO | Pipeline started. Watching data/ for new CSV files.
+2026-02-25 01:48:21 | INFO | Processing sensor_data_part_1.csv
+2026-02-25 01:48:22 | INFO | SUCCESS: sensor_data_part_1.csv processed. Valid rows inserted: 471
+2026-02-25 01:48:23 | INFO | Processing sensor_data_part_2.csv
+2026-02-25 01:48:23 | INFO | SUCCESS: sensor_data_part_2.csv processed. Valid rows inserted: 461
+2026-02-25 01:48:23 | INFO | Processing sensor_data_part_3.csv
+2026-02-25 01:48:23 | INFO | SUCCESS: sensor_data_part_3.csv processed. Valid rows inserted: 451
+2026-02-25 01:48:23 | INFO | Processing sensor_data_part_4.csv
+2026-02-25 01:48:24 | INFO | SUCCESS: sensor_data_part_4.csv processed. Valid rows inserted: 458
+2026-02-25 01:48:24 | INFO | Processing sensor_data_part_5.csv
+2026-02-25 01:48:25 | INFO | SUCCESS: sensor_data_part_5.csv processed. Valid rows inserted: 462
+2026-02-25 19:06:36 | INFO | Pipeline started. Watching data/ for new CSV files.
+2026-02-25 19:07:01 | INFO | Processing sensor_data_part_4.csv
+2026-02-25 19:07:02 | INFO | SUCCESS: sensor_data_part_4.csv processed. Valid rows inserted: 458
+2026-02-25 19:07:02 | INFO | Processing sensor_data_part_5.csv
+2026-02-25 19:07:02 | INFO | SUCCESS: sensor_data_part_5.csv processed. Valid rows inserted: 462
+2026-02-25 21:01:15 | INFO | Pipeline started. Watching data/ for new CSV files.
+2026-02-25 21:01:15 | INFO | Processing sensor_data_part_1.csv
+2026-02-25 21:01:15 | INFO | sensor_data_part_1.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 21:01:15 | INFO | SUCCESS: sensor_data_part_1.csv processed. Valid rows inserted: 471
+2026-02-25 21:01:15 | INFO | Processing sensor_data_part_2.csv
+2026-02-25 21:01:15 | INFO | sensor_data_part_2.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 21:01:16 | INFO | SUCCESS: sensor_data_part_2.csv processed. Valid rows inserted: 461
+2026-02-25 21:01:16 | INFO | Processing sensor_data_part_3.csv
+2026-02-25 21:01:16 | INFO | sensor_data_part_3.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 21:01:16 | INFO | SUCCESS: sensor_data_part_3.csv processed. Valid rows inserted: 451
+2026-02-25 21:01:16 | INFO | Processing sensor_data_part_4.csv
+2026-02-25 21:01:16 | INFO | sensor_data_part_4.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 21:01:16 | INFO | SUCCESS: sensor_data_part_4.csv processed. Valid rows inserted: 458
+2026-02-25 21:01:16 | INFO | Processing sensor_data_part_5.csv
+2026-02-25 21:01:17 | INFO | sensor_data_part_5.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 21:01:17 | INFO | SUCCESS: sensor_data_part_5.csv processed. Valid rows inserted: 462
+2026-02-25 23:37:10 | INFO | Pipeline started. Watching data/ for new CSV files.
+2026-02-25 23:37:10 | INFO | Processing sensor_data_part_1.csv
+2026-02-25 23:37:10 | INFO | sensor_data_part_1.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 23:37:10 | INFO | SUCCESS: sensor_data_part_1.csv processed. Valid rows inserted: 471
+2026-02-25 23:37:10 | INFO | Processing sensor_data_part_2.csv
+2026-02-25 23:37:10 | INFO | sensor_data_part_2.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 23:37:11 | INFO | SUCCESS: sensor_data_part_2.csv processed. Valid rows inserted: 461
+2026-02-25 23:37:11 | INFO | Processing sensor_data_part_3.csv
+2026-02-25 23:37:11 | INFO | sensor_data_part_3.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 23:37:11 | INFO | SUCCESS: sensor_data_part_3.csv processed. Valid rows inserted: 451
+2026-02-25 23:37:11 | INFO | Processing sensor_data_part_4.csv
+2026-02-25 23:37:11 | INFO | sensor_data_part_4.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 23:37:11 | INFO | SUCCESS: sensor_data_part_4.csv processed. Valid rows inserted: 458
+2026-02-25 23:37:11 | INFO | Processing sensor_data_part_5.csv
+2026-02-25 23:37:11 | INFO | sensor_data_part_5.csv: Converted temperature from Fahrenheit to Celsius based on heuristic.
+2026-02-25 23:37:12 | INFO | SUCCESS: sensor_data_part_5.csv processed. Valid rows inserted: 462
