@@ -41,7 +41,7 @@ RANGES: Dict[str, Tuple[float, float]] = {
 }
 
 # Transformation flags
-AUTO_CONVERT_TEMP_F_TO_C = True   # Task 3: unit standardization
+AUTO_CONVERT_TEMP_F_TO_C = False   # set to True, if needed
 NORMALIZE_VALUES_MINMAX = False   # Optional: standard format normalization (off to avoid altering raw meaning)
 
 # DB retry policy (only for DB operations)
