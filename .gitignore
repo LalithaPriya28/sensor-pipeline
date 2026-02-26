@@ -1,0 +1,15 @@
+# Virtual environments (DO NOT COMMIT)
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Secrets
+.env
