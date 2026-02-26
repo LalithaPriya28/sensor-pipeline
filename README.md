@@ -38,7 +38,7 @@ The pipeline expects CSV files with:
     - pressure
 ## Validation rules
     - Required columns must exist and contain non-null values
-    - timestamp must be parseable as datetime
+    - timestamp must be parseable as a datetime
     - Sensor readings must be numeric (non-numeric values are rejected)
     - Sensor readings must fall within configured ranges (see RANGES in pipeline.py)
     - If all rows become invalid after validation, the file is quarantined
@@ -194,7 +194,7 @@ To scale to millions of files/day:
 - DB failures do not silently drop files (files remain available for retry)
 
 ## 12. Known Limitations
-- Polling-based ingestion: The pipeline uses a 5-second polling loop, not event triggers. This is sufficient for the assignment but not optimal at very high ingestion rates.
+- Polling-based ingestion: The pipeline uses a 5-second polling loop, not event triggers. This is sufficient for now, but not optimal at very high ingestion rates.
 - Single-node processing: Processing is single-process/single-machine. For heavy workloads, parallel workers and distributed processing would be required.
 - MySQL as primary store: MySQL is suitable for moderate volumes; large-scale historical analytics should use a data lake + warehouse/OLAP engine.
 - Schema coupling: Input CSV column names are assumed (see Section 3). If the dataset schema changes, the pipeline configuration must be updated.
